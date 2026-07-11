@@ -17,6 +17,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
@@ -84,7 +85,7 @@ public class LdapAuthenticationFilter extends AbstractAuthenticationProcessingFi
                 "Bearer",
                 jwtService.extractExpiry(accessToken).toEpochMilli() - Instant.now().toEpochMilli(),
                 user.getUsername(),
-                user.getAuthorities().stream().map(a -> a.getAuthority()).toList()
+                user.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList()
         );
 
         response.setStatus(HttpServletResponse.SC_OK);

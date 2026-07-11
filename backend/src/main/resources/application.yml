@@ -15,7 +15,7 @@ app:
     secret: ${JWT_SECRET:please-change-this-dev-secret-which-is-at-least-32-chars}
     access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
     refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
-    issuer: ${JWT_ISSUER:ladp-auth-app}
+    issuer: ${JWT_ISSUER:ldap-auth-app}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200,http://localhost}
   auth:

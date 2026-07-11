@@ -29,7 +29,7 @@ Two distinct filters are used in one `SecurityFilterChain`:
 
 2. `JwtAuthorizationFilter`
    - Runs for protected endpoints
-   - Reads `Authorization: ******
+   - Reads the Authorization header and extracts the JWT access token
    - Validates JWT and sets `SecurityContext`
 
 Additional security pieces:
@@ -115,7 +115,7 @@ npm run build
 | `JWT_SECRET` | placeholder only | JWT signing secret (must be strong in prod) |
 | `JWT_ACCESS_EXPIRATION_MS` | `900000` | Access token TTL |
 | `JWT_REFRESH_EXPIRATION_MS` | `604800000` | Refresh token TTL |
-| `JWT_ISSUER` | `ladp-auth-app` | JWT issuer |
+| `JWT_ISSUER` | `ldap-auth-app` | JWT issuer |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:4200,http://localhost` | Allowed CORS origins |
 
 ## Security notes
