@@ -1,0 +1,20 @@
+dn: ou=people,dc=example,dc=org
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=example,dc=org
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=testuser,ou=people,dc=example,dc=org
+objectClass: inetOrgPerson
+objectClass: top
+uid: testuser
+sn: User
+cn: Test User
+userPassword: password
+
+dn: cn=developers,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: developers
+uniqueMember: uid=testuser,ou=people,dc=example,dc=org
