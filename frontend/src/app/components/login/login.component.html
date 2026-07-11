@@ -1,0 +1,26 @@
+<div class="page">
+  <div class="card">
+    <h1>Sign in</h1>
+    <form [formGroup]="form" (ngSubmit)="submit()" aria-label="login form">
+      <label for="username">Username</label>
+      <input id="username" type="text" formControlName="username" aria-required="true" />
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+      <small class="error">Username is required</small>
+      }
+
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" aria-required="true" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+      <small class="error">Password is required</small>
+      }
+
+      @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        @if (loading()) { Signing in... } @else { Login }
+      </button>
+    </form>
+  </div>
+</div>

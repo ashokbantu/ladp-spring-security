@@ -1,0 +1,21 @@
+app:
+  jwt:
+    secret: test-secret-which-is-at-least-32-bytes-long-123456
+    access-expiration-ms: 60000
+    refresh-expiration-ms: 120000
+    issuer: test-issuer
+  cors:
+    allowed-origins:
+      - http://localhost:4200
+  auth:
+    max-attempts: 5
+    lock-minutes: 1
+  ldap:
+    url: ldap://localhost:1389
+    base-dn: dc=example,dc=org
+    user-dn-pattern: uid={0},ou=people
+    user-search-base: ou=people
+    user-search-filter: (uid={0})
+    manager-dn: cn=admin,dc=example,dc=org
+    manager-password: admin
+    group-search-base: ou=groups

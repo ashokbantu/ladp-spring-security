@@ -1,0 +1,17 @@
+<div class="page">
+  <div class="card">
+    @if (data(); as welcome) {
+    <h1>{{ welcome.message }}</h1>
+    <p><strong>User:</strong> {{ welcome.username }}</p>
+    <p><strong>Roles:</strong></p>
+    <ul>
+      @for (role of welcome.roles; track role) {
+      <li>{{ role }}</li>
+      }
+    </ul>
+    <button (click)="logout()">Logout</button>
+    } @else {
+    <p>Loading...</p>
+    }
+  </div>
+</div>

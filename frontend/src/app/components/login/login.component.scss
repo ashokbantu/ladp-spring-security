@@ -1,0 +1,35 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.card {
+  width: min(100%, 380px);
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+input,
+button {
+  padding: 0.75rem;
+}
+
+button {
+  background: #2563eb;
+  border: 0;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.error {
+  color: #dc2626;
+}

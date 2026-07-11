@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: backend
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:please-change-this-dev-secret-which-is-at-least-32-chars}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+    issuer: ${JWT_ISSUER:ladp-auth-app}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200,http://localhost}
+  auth:
+    max-attempts: ${LOGIN_MAX_ATTEMPTS:5}
+    lock-minutes: ${LOGIN_LOCK_MINUTES:5}
+  ldap:
+    url: ${LDAP_URL:ldap://localhost:389}
+    base-dn: ${LDAP_BASE_DN:dc=example,dc=org}
+    user-dn-pattern: ${LDAP_USER_DN_PATTERN:uid={0},ou=people}
+    user-search-base: ${LDAP_USER_SEARCH_BASE:ou=people}
+    user-search-filter: ${LDAP_USER_SEARCH_FILTER:(uid={0})}
+    manager-dn: ${LDAP_MANAGER_DN:cn=admin,dc=example,dc=org}
+    manager-password: ${LDAP_MANAGER_PASSWORD:admin}
+    group-search-base: ${LDAP_GROUP_SEARCH_BASE:ou=groups}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  level:
+    root: INFO
